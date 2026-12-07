@@ -9,7 +9,7 @@ parent folder (select the "Java" tab at the top).
 | Service | Stack | Port | Role |
 |---|---|---|---|
 | `inventory-service/` | Node.js + Express | `4000` | Tracks each property's published room inventory and current booked-room counts. Stable — you don't modify it during the lab. |
-| `reservation-service/` | Java 25 + Spring Boot | `8080` | Handles the booking flow. Currently enforces a strict, no-overbooking capacity check — this is what you extend in sections 2–6 of the lab, and turn into the Reservation Domain Agent in section 7 / Extended activity E4. |
+| `reservation-service/` | Java 25 + Spring Boot | `8080` | Handles the booking flow. Currently enforces a strict, no-overbooking capacity check — this is what you extend in sections 2–6 of the lab, turn into the Reservation Domain Agent (MCP) in section 7, give a second host via `langchain-agent/` in section 8, and extend with an A2A interface in Extended activity E4. |
 | `functional-tests/` | TypeScript + Playwright Test | — (calls `8080`) | API-level functional tests exercising both services together over HTTP. Empty under `tests/` to start — generated in section 5. |
 
 ## Run both services
@@ -81,6 +81,7 @@ backend-java-ai-lab-repo/
 │   ├── reference/            # Sample unit + integration test conventions (section 5 skill input)
 │   └── src/main/java/com/breezewood/reservation/
 │       └── agent/            # Empty to start -- MCP tools (section 7) + A2A interface (Extended E4)
+├── langchain-agent/           # Empty to start -- Python/LangChain/Grok second host + Gradio UI (section 8)
 ├── functional-tests/         # Playwright API tests exercising both services together
 │   ├── reference/            # Sample functional-test conventions (section 5 skill input)
 │   └── tests/                # Empty to start -- generated specs + test-data/ land here

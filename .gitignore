@@ -10,6 +10,12 @@ npm-debug.log*
 reservation-service/target/
 *.class
 
+# Python (langchain-agent/)
+langchain-agent/.venv/
+langchain-agent/__pycache__/
+langchain-agent/.env
+**/__pycache__/
+
 # OS
 .DS_Store
 Thumbs.db

@@ -27,7 +27,8 @@ only for you to compare against, or fall back to if you're short on time.
 `rules/lab-guardrails.mdc` can be dropped straight into `.cursor/rules/` as a
 working fallback, not just a comparison reference — same as the agent module
 below. If you use it as a fallback rather than writing your own, still run
-the refusal test ("add a small fix in inventory-service") so you've seen the
+the refusal test ("Edit the inventory-service data file to update the
+published room count from 4 to 6 for BLR-001 Suite") so you've seen the
 guardrail actually work.
 
 ## Fallback code: the agent module
@@ -41,6 +42,17 @@ either file into
 rejoin the lab at that point, rather than skipping the exercise entirely.
 Each file's own header comment has the exact dependency and registration
 steps it needs.
+
+## Fallback code: the LangChain agent (Section 8)
+
+`agent/langchain-agent/agent.py` and `agent/langchain-agent/app.py` are a
+complete, track-matched reference for the second host built in Section 8 —
+pure Python, independent of the Java/Node track, with only the MCP server URL
+(`http://localhost:8080/sse` for this track) baked in. If you're genuinely
+out of time, copy the whole `agent/langchain-agent/` folder over your own
+`langchain-agent/` folder (bring your own `.env` with `XAI_API_KEY` — it's
+never included here) rather than skipping the exercise entirely.
+`requirements.txt` in that folder lists the exact dependencies.
 
 The overbooking feature's own application code (the thing sections 2–6 build)
 intentionally has **no** reference implementation here — writing a precise

@@ -1,0 +1,4 @@
+langchain[mcp]>=1.4.0
+langchain-xai
+python-dotenv
+gradio
