@@ -1,9 +1,9 @@
-# Reference implementation -- Section 8 (Java track).
+# Reference implementation -- Section 3 (Java track).
 #
 # Dependencies: pip install -r requirements.txt (in this folder, inside a venv)
 # Needs a .env file in this folder with XAI_API_KEY=<your key> -- never commit it.
 # Needs reservation-service already running on :8080 (Section 1), with its MCP
-# tools already registered (Section 7).
+# tools already registered (Section 2).
 #
 # Run directly: python agent.py
 
@@ -20,7 +20,7 @@ from langgraph.checkpoint.memory import InMemorySaver
 # ---------- Configuration ----------
 
 MCP_SERVER_URL = "http://localhost:8080/sse"  # Java track: classic SSE transport
-GROK_MODEL = "xai:grok-4.7"
+GROK_MODEL = "xai:grok-4.6"
 DEFAULT_THREAD_ID = "reservation-chat-1"
 
 SYSTEM_PROMPT = (

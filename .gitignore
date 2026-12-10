@@ -10,10 +10,13 @@ npm-debug.log*
 reservation-service/target/
 *.class
 
-# Python (langchain-agent/)
+# Python (langchain-agent/, orchestrator-agent/)
 langchain-agent/.venv/
 langchain-agent/__pycache__/
 langchain-agent/.env
+orchestrator-agent/.venv/
+orchestrator-agent/__pycache__/
+orchestrator-agent/.env
 **/__pycache__/
 
 # OS

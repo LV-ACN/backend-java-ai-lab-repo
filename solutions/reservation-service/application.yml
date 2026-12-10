@@ -1,0 +1,23 @@
+# REFERENCE IMPLEMENTATION ONLY -- pre-lab setup section 3 (the 20%
+# overbooking feature). REPLACES the existing file at
+# src/main/resources/application.yml only if you didn't finish building
+# this feature in the pre-lab exercise; see Section 1's Readiness check for
+# the full catch-up procedure.
+#
+# Only addition vs. the starter file: the overbooking.default-percentage key
+# OverbookingPolicyService reads.
+server:
+  port: 8080
+
+inventory:
+  service:
+    base-url: http://localhost:4000
+
+overbooking:
+  default-percentage: 20
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

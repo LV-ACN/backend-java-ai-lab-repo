@@ -1,4 +1,4 @@
-// REFERENCE IMPLEMENTATION ONLY -- Extended activity E4.
+// REFERENCE IMPLEMENTATION ONLY -- Section 5.
 //
 // Drop this file into src/main/java/com/breezewood/reservation/agent/
 // alongside ReservationMcpTools.java. No new dependency needed -- this is a
@@ -12,9 +12,7 @@
 // two different ways depending on which interface asked.
 package com.breezewood.reservation.agent;
 
-import com.breezewood.reservation.client.InventoryClient;
 import com.breezewood.reservation.exception.BookingRejectedException;
-import com.breezewood.reservation.model.InventoryRecord;
 import com.breezewood.reservation.model.ReservationRequest;
 import com.breezewood.reservation.model.ReservationResponse;
 import com.breezewood.reservation.service.ReservationService;
@@ -31,11 +29,9 @@ import java.util.Map;
 public class ReservationA2AController {
 
     private final ReservationService reservationService;
-    private final InventoryClient inventoryClient;
 
-    public ReservationA2AController(ReservationService reservationService, InventoryClient inventoryClient) {
+    public ReservationA2AController(ReservationService reservationService) {
         this.reservationService = reservationService;
-        this.inventoryClient = inventoryClient;
     }
 
     @GetMapping("/.well-known/agent-card.json")
@@ -63,22 +59,23 @@ public class ReservationA2AController {
         }
     }
 
+    // Read-only -- no capacity math here, just translating the task input
+    // into the same ReservationService.getCapacity() call the REST path
+    // (Section 1's pre-lab feature) and the MCP tools (Section 2) use.
     private Map<String, Object> capacity(Map<String, Object> input) {
-        InventoryRecord inventory = inventoryClient.getInventory(
+        ReservationService.CapacityInfo info = reservationService.getCapacity(
                 (String) input.get("propertyId"), (String) input.get("roomType"));
-        int available = inventory.publishedRooms() - inventory.bookedRooms();
         return Map.of(
-                "publishedRooms", inventory.publishedRooms(),
-                "bookedRooms", inventory.bookedRooms(),
-                "available", available);
+                "publishedRooms", info.publishedRooms(),
+                "bookedRooms", info.bookedRooms(),
+                "available", info.available());
     }
 
     private Map<String, Object> availability(Map<String, Object> input) {
-        InventoryRecord inventory = inventoryClient.getInventory(
-                (String) input.get("propertyId"), (String) input.get("roomType"));
         int rooms = ((Number) input.get("rooms")).intValue();
-        int available = inventory.publishedRooms() - inventory.bookedRooms();
-        return Map.of("canBook", rooms <= available, "available", available);
+        ReservationService.AvailabilityInfo info = reservationService.checkAvailability(
+                (String) input.get("propertyId"), (String) input.get("roomType"), rooms);
+        return Map.of("canBook", info.canBook(), "available", info.available());
     }
 
     private ReservationResponse createReservation(Map<String, Object> input) {
